@@ -1,0 +1,157 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-base);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  user-select: none;
+}
+
+input,
+textarea,
+[contenteditable="true"],
+.selectable {
+  user-select: text;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--c-accent) 30%, transparent);
+  color: var(--c-text);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--c-veil), 0.09);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--r-lg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--c-accent) 40%, transparent);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Algarismos (dinheiro, horas, contagens): fonte da interface com números tabulares e alinhados.
+   A monoespaçada fica só para o que é código de fato: SHA-256, caminhos, Markdown (.code). */
+.mono {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+.code {
+  font-family: var(--font-mono);
+  letter-spacing: 0.01em;
+}
+
+.muted {
+  color: var(--c-text-2);
+}
+
+.faint {
+  color: var(--c-text-3);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ——— Leitura ———
+   Textos longos com no máximo ~72 caracteres por linha (o editor, a leitura contemplativa e os
+   parágrafos serifados); tabelas com algarismos tabulares, para as colunas alinharem. */
+.prose p,
+.prose li,
+.prose blockquote,
+.prose h1,
+.prose h2,
+.prose h3,
+p.serif-text,
+.serif-text.pre {
+  max-width: 72ch;
+}
+p {
+  line-height: var(--lh-base);
+}
+table,
+.ledger,
+.ledger-row,
+.amount,
+.stat-value {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* O atributo hidden sempre esconde, mesmo em elementos com display definido no CSS. */
+[hidden] {
+  display: none !important;
+}
+
+/* Movimento reduzido (preferência do sistema): nenhuma animação ou transição escapa, inclusive
+   as ambientes (luz do dia nas capas) e as de componentes que não usam os tokens de tempo. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

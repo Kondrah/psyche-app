@@ -1,0 +1,206 @@
+/*
+ * Tokens de design. Todos os componentes usam estas variáveis; mudar a aparência do app
+ * inteiro é uma questão de ajustar valores aqui.
+ *
+ * Direção estética (das referências): carvão quase neutro, texto marfim, rótulos em cinza
+ * médio, divisórias de 1px quase invisíveis, gravuras P&B como capas editoriais e um único
+ * acento âmbar/dourado usado com parcimônia.
+ */
+:root {
+  /* Cores — superfícies */
+  --c-bg: #161514;
+  --c-bg-deep: #121110;
+  --c-surface: #1e1d1b;
+  --c-surface-2: #24221f;
+  --c-surface-3: #2c2a26;
+  --c-surface-hover: rgba(255, 255, 255, 0.045);
+  --c-surface-active: rgba(255, 255, 255, 0.07);
+  --c-overlay: rgba(8, 8, 8, 0.62);
+
+  /* Cores — linhas */
+  --c-border: #2e2b27;
+  --c-border-strong: #3d3933;
+  --c-border-dashed: rgba(255, 255, 255, 0.14);
+
+  /* Cores — texto */
+  --c-text: #ece6da;
+  --c-text-2: #a8a196; /* ≈ 6,9:1 sobre o fundo */
+  --c-text-3: #9a9387; /* ≥ 4,7:1 sobre o fundo e todas as superfícies (AA) */
+  --c-text-inverse: #141210;
+
+  /* Cores — acento e estados */
+  --c-accent: #c9a24a;
+  --c-accent-soft: rgba(201, 162, 74, 0.13);
+  --c-accent-line: rgba(201, 162, 74, 0.42);
+  --c-danger: #c7705f;
+  --c-danger-soft: rgba(199, 112, 95, 0.12);
+  --c-ok: #8fa883;
+  --c-focus: #c9a24a;
+  /* Texto em tons (avisos, perdas, ganhos, valores) */
+  --c-warn-text: #e6cf9f;
+  --c-danger-text: #e7a596;
+  --c-ok-text: #a9c39c;
+  --c-amber-text: #d9b47a;
+  /* Véu: canal RGB das linhas e realces translúcidos (branco no escuro, tinta no claro) */
+  --c-veil: 255, 255, 255;
+
+  /* Prioridades: tons dessaturados, legíveis no escuro */
+  --c-prio-1: #7f8c97;
+  --c-prio-2: #b8a06a;
+  --c-prio-3: #c7705f;
+
+  /* Tipografia */
+  --font-sans: "Inter Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "Cascadia Mono", Consolas, monospace;
+  /* Serifada para textos de oração, leitura contemplativa e escrita longa. */
+  --font-serif: "EB Garamond Variable", "Iowan Old Style", Georgia, serif;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 15.5px;
+  --fs-lg: 18px;
+  --fs-xl: 24px;
+  --fs-title: 44px;
+  /* Escala tipográfica do relatório de design: 12 / 14 / 16 / 20 / 28 / 44. */
+  --fs-display: 48px;
+  --lh-tight: 1.2;
+  --lh-base: 1.55;
+  --lh-reading: 1.72;
+  --fw-regular: 420;
+  --fw-medium: 520;
+  --fw-semibold: 600;
+  --fw-bold: 720;
+
+  /* Espaçamento (escala de 4px) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* Raios — discretos, nunca "pílula" */
+  --r-xs: 3px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+
+  /* Dimensões */
+  --sidebar-w: 244px;
+  --sidebar-w-collapsed: 52px;
+  --topbar-h: 44px;
+  --content-w: 880px;
+  --content-w-wide: 1180px;
+  /* Capas: 168px na raiz da área, faixa de 48px nas abas internas (ver AreaHeader). */
+  --cover-h: 168px;
+  --cover-strip-h: 48px;
+  --cover-fade: 64px;
+  --cover-h-home: 200px;
+  --row-h: 32px;
+  /* Controles: botões, campos e seletores têm a mesma altura (e a mesma na versão pequena). */
+  --h-control: 32px;
+  --h-control-sm: 26px;
+
+  /* Movimento — curto e discreto */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 150ms;
+  --t-base: 180ms;
+
+  --shadow-pop: 0 10px 34px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--c-border-strong);
+  /* Elevação discreta ao passar o mouse sobre cartões (capas de caderno, lombadas). */
+  --shadow-lift: 0 10px 18px -12px rgba(0, 0, 0, 0.85);
+  /* Anel de foco dos campos (além da borda dourada). */
+  --ring: 0 0 0 3px var(--c-accent-soft);
+}
+
+/* Tema claro "Pergaminho": papel creme e tinta sépia. Só troca os tokens; o resto do CSS
+   é o mesmo. Contraste verificado em tests/theme.test.ts. */
+:root[data-theme="parchment"] {
+  color-scheme: light;
+  --c-bg: #f1e9d8;
+  --c-bg-deep: #e9dfca;
+  --c-surface: #f6f0e3;
+  --c-surface-2: #ece3d0;
+  --c-surface-3: #e3d8c2;
+  --c-surface-hover: rgba(70, 45, 20, 0.05);
+  --c-surface-active: rgba(70, 45, 20, 0.09);
+  --c-overlay: rgba(45, 32, 18, 0.32);
+  --c-border: #ddd0b6;
+  --c-border-strong: #c8b694;
+  --c-border-dashed: rgba(70, 45, 20, 0.22);
+  --c-text: #33261a;
+  --c-text-2: #5a4632;
+  --c-text-3: #6f5a42;
+  --c-text-inverse: #f6f0e3;
+  --c-accent: #79581a;
+  --c-accent-soft: rgba(121, 88, 26, 0.12);
+  --c-accent-line: rgba(121, 88, 26, 0.45);
+  --c-danger: #a03e2a;
+  --c-danger-soft: rgba(160, 62, 42, 0.1);
+  --c-ok: #4c6c43;
+  --c-focus: #79581a;
+  --c-warn-text: #7a5810;
+  --c-danger-text: #983a27;
+  --c-ok-text: #43633a;
+  --c-amber-text: #7d5617;
+  --c-veil: 70, 45, 20;
+  --c-prio-1: #5d6a74;
+  --c-prio-2: #79581a;
+  --c-prio-3: #a03e2a;
+  --shadow-pop: 0 10px 30px rgba(60, 40, 20, 0.18), 0 0 0 1px var(--c-border-strong);
+}
+
+/* Densidade compacta: menos respiro vertical, mesma hierarquia. */
+:root[data-density="compact"] {
+  --fs-title: 38px;
+  --fs-base: 13.5px;
+  --row-h: 28px;
+  --sp-6: 18px;
+  --sp-8: 26px;
+  --sp-10: 32px;
+  --sp-12: 38px;
+  --cover-h: 140px;
+  --cover-h-home: 168px;
+}
+
+/* Modo vela: nas páginas de leitura (caderno, leitura contemplativa, Lectio), texto em sépia
+   claro sobre um fundo mais escuro, e as gravuras com menos brilho. Valores em lib/daylight.ts. */
+:root[data-candle="on"] :is(.notebook-page, .reader, .page-body.lectio) {
+  --c-text: #d4bf98;
+  --c-text-2: #a8946f;
+  --c-bg: #141210;
+  color: var(--c-text);
+}
+:root[data-candle="on"] .reader {
+  background: #100e0c;
+}
+:root[data-candle="on"] .cover img {
+  filter: grayscale(1) contrast(1.02) brightness(0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-base: 0ms;
+  }
+}
+:root[data-theme="parchment"] input[type="date"].input,
+:root[data-theme="parchment"] input[type="datetime-local"].input,
+:root[data-theme="parchment"] input[type="time"].input {
+  color-scheme: light;
+}
+
+/* Telas baixas (ex.: notebook 1366×768): a capa da entrada da área e o título encolhem para o
+   conteúdo principal aparecer sem rolar. As abas internas já usam a faixa de 48px. */
+@media (max-height: 820px) {
+  :root {
+    --cover-h: 112px;
+    --cover-h-home: 136px;
+    --cover-fade: 48px;
+    --fs-title: 36px;
+  }
+}

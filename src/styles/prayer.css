@@ -1,0 +1,715 @@
+/*
+ * Orações: o mesmo app escuro, com outro ritmo. A diferença vem da tipografia serifada, de
+ * espaços mais generosos e de poucos elementos por tela. A cruz aparece só como divisor de leitura.
+ */
+.serif-text {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--c-text);
+}
+.serif-text.pre,
+.rosary-text,
+.reader-text {
+  white-space: pre-wrap;
+}
+.serif-text.excerpt {
+  color: var(--c-text-2);
+  font-size: 16px;
+}
+.serif-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: 0.005em;
+  margin: 0;
+}
+.serif-title.big {
+  font-size: 26px;
+  line-height: 1.25;
+}
+.serif-inline {
+  font-family: var(--font-serif);
+  font-size: 1.08em;
+}
+textarea.serif-text {
+  font-size: 16px;
+}
+
+/* Cores litúrgicas: pontos discretos, sempre acompanhados do nome. */
+.lit-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  box-shadow: 0 0 0 1px rgba(var(--c-veil), 0.18);
+}
+.lit-roxo {
+  background: #7b5e9a;
+}
+.lit-branco {
+  background: #ebe7dc;
+}
+.lit-verde {
+  background: #6f9a6a;
+}
+.lit-vermelho {
+  background: #b5543f;
+}
+.lit-rosa {
+  background: #c99aa8;
+}
+
+.lit-day {
+  padding: var(--sp-2) 0 var(--sp-8);
+  border-bottom: 1px solid var(--c-border);
+  margin-bottom: var(--sp-8);
+}
+.lit-kicker {
+  font-size: 15px;
+  font-family: var(--font-serif);
+  font-variant-caps: all-small-caps;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--c-text-3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lit-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 10px 0 6px;
+}
+.lit-sub {
+  color: var(--c-text-2);
+  font-size: var(--fs-sm);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.lit-readings {
+  margin-top: var(--sp-5);
+  max-width: 760px;
+}
+
+.check-circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--c-border-strong);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--c-text-inverse);
+}
+.check-circle.on {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+}
+.check-circle.off:not(.on) {
+  border-style: dashed;
+  opacity: 0.45;
+}
+
+.practice-row {
+  display: flex;
+  gap: 4px;
+  margin: 4px 0 10px;
+}
+.practice-cell {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--r-xs);
+  background: var(--c-surface-3);
+}
+.practice-cell.on {
+  background: var(--c-accent);
+  opacity: 0.75;
+}
+.practice-cell.today {
+  outline: 1px solid var(--c-text-3);
+  outline-offset: 1px;
+}
+
+/* Biblioteca */
+.prayer-library {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: var(--sp-8);
+}
+.prayer-cats {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: var(--sp-4);
+  align-self: start;
+}
+.pc {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border-radius: var(--r-sm);
+  text-align: left;
+  color: var(--c-text-2);
+  font-size: var(--fs-sm);
+}
+.pc > span:last-child:not(.pc-label) {
+  color: var(--c-text-3);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: var(--fs-xs);
+}
+.pc:hover {
+  background: var(--c-surface-hover);
+  color: var(--c-text);
+}
+.pc.on {
+  background: var(--c-surface-active);
+  color: var(--c-text);
+}
+.pc-sep {
+  height: 1px;
+  background: var(--c-border);
+  margin: 8px 0;
+}
+.prayer-card {
+  padding: var(--sp-5) 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.prayer-card header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.prayer-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.icon-btn.fav {
+  color: var(--c-accent);
+}
+.icon-btn.fav svg {
+  fill: currentColor;
+}
+
+/* Leitura contemplativa */
+.reader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--c-bg-deep);
+  overflow-y: auto;
+  animation: focus-in var(--t-base) var(--ease);
+}
+.reader-tools {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  display: flex;
+  gap: 4px;
+  opacity: 0.55;
+  transition: opacity var(--t-fast);
+}
+.reader-tools:hover {
+  opacity: 1;
+}
+.reader-page {
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 12vh 24px 16vh;
+  font-family: var(--font-serif);
+  line-height: 1.7;
+}
+.reader-page h1 {
+  font-weight: 500;
+  font-size: 1.6em;
+  text-align: center;
+  margin: 0;
+}
+.reader-rule {
+  text-align: center;
+  color: var(--c-accent);
+  opacity: 0.7;
+  margin: 0.6em 0 1.4em;
+  font-size: 0.9em;
+}
+.reader-source {
+  margin-top: 2.4em;
+  font-size: 0.62em;
+  color: var(--c-text-3);
+  font-family: var(--font-sans);
+  text-align: center;
+}
+
+/* Rosário */
+.rosary-start {
+  max-width: 920px;
+}
+.mystery-sets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-3);
+  margin: var(--sp-4) 0 var(--sp-6);
+}
+.mystery-set {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  padding: 14px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+.mystery-set:hover {
+  border-color: var(--c-border-strong);
+}
+.mystery-set.on {
+  border-color: var(--c-accent-line);
+  background: var(--c-accent-soft);
+}
+.mystery-set ol {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: var(--fs-xs);
+  color: var(--c-text-2);
+  line-height: 1.5;
+}
+.rosary {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.rosary.full {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  max-width: none;
+  background: var(--c-bg-deep);
+  padding: 4vh max(24px, calc((100vw - 980px) / 2));
+  overflow-y: auto;
+}
+.rosary-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--sp-4);
+}
+.decades {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: var(--sp-8);
+}
+.decade {
+  display: flex;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 10px;
+}
+.decade.on {
+  background: var(--c-surface-2);
+}
+.decade i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--c-border-strong);
+}
+.decade i.lit {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  opacity: 0.8;
+}
+.rosary-step {
+  min-height: 300px;
+  text-align: center;
+}
+.rosary-mystery {
+  margin-bottom: var(--sp-6);
+}
+.rosary-mystery .serif-title {
+  margin: 6px 0 4px;
+}
+.rosary-label {
+  font-size: 15px;
+  font-family: var(--font-serif);
+  font-variant-caps: all-small-caps;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--c-text-3);
+  margin-bottom: var(--sp-4);
+}
+.rosary-text {
+  font-size: 21px;
+  line-height: 1.75;
+  max-width: 34em;
+  margin: 0 auto;
+}
+.rosary-contemplation {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: left;
+}
+.rosary-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--sp-8);
+}
+.center {
+  text-align: center;
+}
+
+/* Calendário litúrgico */
+.lit-cal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--sp-8);
+}
+.lit-cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--c-border);
+  border-left: 1px solid var(--c-border);
+}
+.lit-cal-head {
+  font-size: 15px;
+  color: var(--c-text-3);
+  font-family: var(--font-serif);
+  font-variant-caps: all-small-caps;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 6px 8px;
+  border-right: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+}
+.lit-cell {
+  min-height: 86px;
+  padding: 6px 8px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-right: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+}
+.lit-cell:hover {
+  background: var(--c-surface-hover);
+}
+.lit-cell.out {
+  opacity: 0.35;
+}
+.lit-cell.sel {
+  background: var(--c-surface-active);
+}
+.lit-cell.today .mono {
+  color: var(--c-accent);
+}
+.lit-cell-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+}
+.lit-rank {
+  font-size: 11px;
+  color: var(--c-text-3);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-xs);
+  padding: 0 3px;
+}
+.lit-noted {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--c-text-2);
+  margin-left: auto;
+}
+.lit-cell-name {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--c-text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lit-cell.rank-solemnity .lit-cell-name {
+  color: var(--c-text);
+}
+.lit-detail {
+  border-left: 1px solid var(--c-border);
+  padding-left: var(--sp-6);
+}
+.lit-detail .serif-title {
+  margin: 8px 0 6px;
+}
+.lit-facts {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 6px 10px;
+  font-size: var(--fs-sm);
+  margin: var(--sp-4) 0;
+}
+.lit-facts dt {
+  color: var(--c-text-3);
+}
+.lit-facts dd {
+  margin: 0;
+}
+
+/* Intenções */
+.intention {
+  padding: var(--sp-4) 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.intention header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.intention .serif-text {
+  margin: 6px 0 0;
+  color: var(--c-text-2);
+}
+.intention-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* Diário */
+.journal-new {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-4);
+}
+.journal-month-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--c-text-2);
+  margin: var(--sp-6) 0 var(--sp-2);
+  border-bottom: 1px solid var(--c-border);
+  padding-bottom: 6px;
+}
+.journal-entry {
+  display: flex;
+  gap: var(--sp-4);
+  width: 100%;
+  text-align: left;
+  padding: 10px 6px;
+  margin: 0 -6px;
+  border-radius: var(--r-sm);
+}
+.journal-entry:hover {
+  background: var(--c-surface-hover);
+}
+.journal-day {
+  width: 28px;
+  font-size: 18px;
+  color: var(--c-text-3);
+  flex-shrink: 0;
+}
+.journal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.journal-body .serif-title {
+  font-size: 17px;
+}
+
+/* Rotina */
+.routine-grid .rg-day {
+  text-align: center;
+  font-size: 11px;
+  padding: 4px 2px;
+  line-height: 1.2;
+}
+.routine-grid .rg-day.today {
+  color: var(--c-accent);
+}
+.routine-grid .rg-cell {
+  text-align: center;
+  padding: 4px 2px;
+}
+.rg-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: var(--fw-medium);
+}
+.day-picks {
+  display: flex;
+  gap: 6px;
+}
+.day-pick {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--c-border-strong);
+  color: var(--c-text-2);
+}
+.day-pick.on {
+  border-color: var(--c-accent-line);
+  background: var(--c-accent-soft);
+  color: var(--c-warn-text);
+}
+
+/* Diário e orações pessoais no editor: tipografia de caderno de oração. */
+.page[data-kind="prayer"] .page-title,
+.page[data-kind="prayer"] .prose {
+  font-family: var(--font-serif);
+}
+.page[data-kind="prayer"] .prose {
+  font-size: 18px;
+  line-height: 1.72;
+}
+
+@media (max-width: 1100px) {
+  .prayer-library,
+  .lit-cal-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mystery-sets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lit-detail {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+/* Terço desenhado ao lado do texto */
+.rosary-body {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--sp-8);
+  align-items: start;
+  margin-bottom: var(--sp-4);
+}
+.rosary-svg {
+  width: 180px;
+  height: auto;
+  position: sticky;
+  top: var(--sp-4);
+}
+.rosary-svg .chain {
+  fill: none;
+  stroke: var(--c-border-strong);
+  stroke-width: 0.8;
+}
+.rosary-svg .bead {
+  cursor: pointer;
+  fill: var(--c-surface-3);
+  stroke: var(--c-border-strong);
+  stroke-width: 0.8;
+  transition: fill var(--t-base) var(--ease), stroke var(--t-base) var(--ease);
+}
+.rosary-svg .bead:hover {
+  stroke: var(--c-text-2);
+}
+.rosary-svg .bead.lit {
+  fill: var(--c-accent-line);
+  stroke: var(--c-accent-line);
+}
+.rosary-svg .bead.on {
+  fill: var(--c-accent);
+  stroke: var(--c-accent);
+  filter: drop-shadow(0 0 3px var(--c-accent-line));
+}
+.rosary-svg g.bead.cross rect,
+.rosary-svg g.bead.medal ellipse {
+  fill: inherit;
+  stroke: inherit;
+}
+@media (max-width: 1100px) {
+  .rosary-body {
+    grid-template-columns: 1fr;
+  }
+  .rosary-svg {
+    position: static;
+    width: 140px;
+    margin: 0 auto;
+  }
+}
+.rosary-mystery .lit-kicker {
+  justify-content: center;
+}
+
+/* Novenas */
+.novena {
+  border-bottom: 1px solid var(--c-border);
+  padding: 12px 0;
+}
+.novena header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.linklike {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--c-text);
+  cursor: pointer;
+  text-align: left;
+}
+.linklike:hover {
+  text-decoration: underline;
+}
+.novena-days {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.novena-day {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--c-border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  color: var(--c-text-2);
+  background: transparent;
+}
+.novena-day.today {
+  border-color: var(--c-accent);
+  color: var(--c-text);
+}
+.novena-day.done {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: var(--c-text-inverse);
+}
+.novena-day:disabled {
+  opacity: 0.4;
+}
+.novena-today {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.novena-today input {
+  accent-color: var(--c-accent);
+}

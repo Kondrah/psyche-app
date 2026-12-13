@@ -1,0 +1,1003 @@
+/*
+ * Anotações: um caderno. A estante mostra cadernos como volumes (gravura ou capa pautada, com
+ * lombada); o caderno aberto tem folha de rosto e índice com linhas pontilhadas até o número da
+ * página; a página se escreve em serifada, com cabeço, fólio e folhear.
+ */
+
+/* ——— Busca ——— */
+.nb-search {
+  margin-bottom: var(--sp-5);
+}
+.nb-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  height: 36px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+  color: var(--c-text-3);
+  transition: border-color var(--t-fast);
+}
+.nb-search-box:focus-within {
+  border-color: var(--c-border-strong);
+}
+.nb-search-box .input {
+  flex: 1;
+  min-width: 0;
+}
+.nb-hits {
+  margin-top: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+}
+.nb-hits-empty {
+  padding: var(--sp-3) 2px;
+}
+.nb-hit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--c-border);
+  border-radius: var(--r-xs);
+}
+.nb-hit:hover {
+  background: var(--c-surface-hover);
+}
+.nb-hit-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--c-text);
+}
+.nb-hit-nb {
+  font-size: var(--fs-xs);
+  color: var(--c-text-3);
+  align-self: center;
+}
+.nb-hit-snippet {
+  grid-column: 1 / -1;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--c-text-2);
+  line-height: 1.5;
+}
+.nb-hit mark {
+  background: var(--c-accent-soft);
+  color: var(--c-text);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* ——— Estante de cadernos ——— */
+.nb-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--sp-5);
+  margin-top: var(--sp-2);
+}
+.nb-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border: 1px solid var(--c-border);
+  border-left: 6px solid var(--c-surface-3); /* lombada */
+  border-radius: 2px var(--r-sm) var(--r-sm) 2px;
+  background: var(--c-surface);
+  overflow: hidden;
+  transition: transform var(--t-fast) var(--ease), border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.nb-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--c-border-strong);
+  box-shadow: var(--shadow-lift);
+}
+.nb-card:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.nb-card-cover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--c-surface-2);
+  display: grid;
+  place-items: center;
+  color: var(--c-text-3);
+  overflow: hidden;
+}
+.nb-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05) brightness(0.82);
+  transition: filter var(--t-base);
+}
+.nb-card:hover .nb-card-cover img {
+  filter: grayscale(1) contrast(1.08) brightness(0.95);
+}
+/* Capa sem gravura: tecido de encadernação (cor fixa por caderno, ver clothFor), com textura de
+   trama discreta, filete dourado e as iniciais em versaletes. */
+.nb-card-cover.cloth {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 3px);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25), inset 0 0 28px rgba(0, 0, 0, 0.35);
+}
+.nb-card-cover.cloth::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--c-accent-line);
+  pointer-events: none;
+}
+.nb-card-initial {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: #e9dfcb;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+.nb-card-cover.loose-sheets {
+  background: var(--c-bg-deep);
+}
+.nb-card-cover.loose-sheets span {
+  position: absolute;
+  width: 46%;
+  height: 62%;
+  background: var(--c-surface-3);
+  border: 1px solid var(--c-border-strong);
+  border-radius: 1px;
+}
+.nb-card-cover.loose-sheets span:nth-child(1) {
+  transform: rotate(-9deg) translate(-12px, 4px);
+}
+.nb-card-cover.loose-sheets span:nth-child(2) {
+  transform: rotate(6deg) translate(10px, -2px);
+}
+.nb-card-cover.loose-sheets span:nth-child(3) {
+  background: repeating-linear-gradient(180deg, transparent 0 7px, rgba(255, 255, 255, 0.07) 7px 8px), var(--c-surface-2);
+}
+.nb-card.new {
+  border-style: dashed;
+  border-left-width: 1px;
+  border-color: var(--c-border-dashed);
+  background: transparent;
+}
+.nb-card.new .nb-card-cover {
+  background: transparent;
+}
+.nb-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px 12px;
+}
+.nb-card-name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+.nb-card-meta {
+  font-size: var(--fs-xs);
+  color: var(--c-text-2);
+}
+.nb-card-meta.faint {
+  color: var(--c-text-3);
+}
+
+.nb-section {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--c-text-2);
+  margin: var(--sp-8) 0 var(--sp-2);
+}
+
+/* ——— Listas de páginas (recentes, marcadores, favoritas) ——— */
+.nb-reflist {
+  display: flex;
+  flex-direction: column;
+}
+.nb-ref {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--c-border);
+  border-radius: var(--r-xs);
+}
+.nb-ref:hover {
+  background: var(--c-surface-hover);
+}
+.nb-ref-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nb-ref-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--c-text);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.nb-ref-excerpt {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  color: var(--c-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nb-ref-where {
+  flex-shrink: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fita de marcador: o único uso do acento dourado nesta área. */
+.nb-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--c-accent);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  flex-shrink: 0;
+}
+.nb-ribbon span {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ——— Escolha de capa ——— */
+.nb-cover-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 6px;
+}
+.nb-cover-opt {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-xs);
+  overflow: hidden;
+  padding: 0;
+  background: var(--c-surface-2);
+}
+.nb-cover-opt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.85);
+}
+.nb-cover-opt.plain {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-variant-caps: all-small-caps;
+  color: #e9dfcb;
+  position: relative;
+}
+.nb-cover-opt.on {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 1px var(--c-accent);
+}
+
+/* ——— Caderno aberto ——— */
+.nb-band {
+  height: 150px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--c-border);
+}
+.nb-band img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.7);
+}
+.nb-titlepage {
+  text-align: center;
+  padding: var(--sp-12) 0 var(--sp-8);
+  margin-bottom: var(--sp-6);
+  border-bottom: 1px solid var(--c-border);
+}
+.nb-name {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.15;
+  margin: 0 0 var(--sp-3);
+  letter-spacing: 0.005em;
+}
+.nb-desc {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--c-text-2);
+  max-width: 560px;
+  margin: 0 auto var(--sp-3);
+}
+.nb-facts {
+  font-size: 15px;
+  color: var(--c-text-3);
+  letter-spacing: 0.04em;
+  font-family: var(--font-serif);
+  font-variant-caps: all-small-caps;
+  font-weight: 500;
+}
+
+.nb-index {
+  margin-bottom: var(--sp-8);
+}
+.nb-index-head {
+  font-size: 15px;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.06em;
+  font-family: var(--font-serif);
+  font-variant-caps: all-small-caps;
+  font-weight: 500;
+  color: var(--c-text-3);
+  margin: 0 0 var(--sp-2);
+  text-align: center;
+}
+.nb-index-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--r-xs);
+}
+.nb-index-row:hover {
+  background: var(--c-surface-hover);
+}
+.nb-index-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 8px;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--c-text);
+}
+.nb-index-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nb-fav {
+  color: var(--c-text-3);
+  flex-shrink: 0;
+}
+/* Linha pontilhada do sumário, até o número da página. */
+.nb-leader {
+  flex: 1;
+  min-width: 24px;
+  border-bottom: 1px dotted var(--c-border-strong);
+  transform: translateY(-4px);
+}
+.nb-index-num {
+  font-variant-numeric: oldstyle-nums tabular-nums;
+  color: var(--c-text-2);
+  min-width: 2ch;
+  text-align: right;
+}
+.nb-index-tools {
+  display: flex;
+  opacity: 0;
+  transition: opacity var(--t-fast);
+}
+.nb-index-row:hover .nb-index-tools,
+.nb-index-row:focus-within .nb-index-tools {
+  opacity: 1;
+}
+.nb-index-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--sp-3);
+  padding: 6px 8px;
+  font-size: var(--fs-sm);
+  color: var(--c-text-3);
+  border-radius: var(--r-xs);
+}
+.nb-index-add:hover {
+  color: var(--c-text);
+  background: var(--c-surface-hover);
+}
+
+/* ——— Página do caderno ——— */
+.notebook-page .nb-sheet {
+  max-width: calc(720px + 2 * var(--sp-12));
+}
+.nb-running-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-top: var(--sp-8);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--c-border);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  font-family: var(--font-serif);
+  font-variant-caps: all-small-caps;
+  font-weight: 500;
+  color: var(--c-text-3);
+}
+.nb-running-name {
+  color: inherit;
+  text-decoration: none;
+}
+.nb-running-name:hover {
+  color: var(--c-text-2);
+}
+.nb-running-head .nb-ribbon {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.nb-running-num {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.nb-archived {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}
+.nb-archived .btn {
+  margin-left: auto;
+}
+.nb-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: var(--sp-8);
+}
+.nb-title-icon {
+  font-size: 30px;
+}
+.page-title.nb-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 40px;
+  letter-spacing: 0;
+  line-height: 1.15;
+  margin-top: 0;
+}
+.nb-meta .bare-select {
+  width: auto;
+  min-width: 180px;
+  height: 28px;
+  padding: 0 28px 0 8px;
+  background: transparent;
+  border-color: transparent;
+}
+.nb-rule {
+  margin-bottom: var(--sp-4);
+}
+.notebook-page .prose {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.7;
+  hyphens: auto;
+}
+.notebook-page .prose h1,
+.notebook-page .prose h2,
+.notebook-page .prose h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+/* Tipografia de livro: cabeçalhos em versaletes, capitular no primeiro parágrafo da página e
+   fleurons no lugar do traço horizontal (---). A hifenização usa o lang="pt-BR" do documento. */
+.notebook-page .prose h2,
+.notebook-page .prose h3 {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  font-weight: 560;
+}
+.notebook-page .prose:not(.ProseMirror-focused) > p:first-child::first-letter,
+.book-page .prose > p:first-child::first-letter,
+.reader-text::first-letter {
+  initial-letter: 3;
+  -webkit-initial-letter: 3;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--c-accent);
+  margin-right: 0.12em;
+}
+/* A capitular ocupa três linhas: o parágrafo reserva essa altura para não invadir o título seguinte. */
+.notebook-page .prose:not(.ProseMirror-focused) > p:first-child:not(:empty) {
+  min-height: calc(3 * 1.7em);
+}
+.notebook-page .prose hr,
+.book-page .prose hr,
+.reader-page hr {
+  border: 0;
+  height: auto;
+  margin: 1.4em 0;
+  text-align: center;
+  overflow: visible;
+}
+.notebook-page .prose hr::after,
+.book-page .prose hr::after,
+.reader-page hr::after {
+  content: "❦  ❦  ❦";
+  white-space: pre;
+  font-family: var(--font-serif);
+  font-size: 0.9em;
+  color: var(--c-accent);
+  opacity: 0.75;
+}
+.notebook-page .prose p,
+.reader-text {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-wrap: pretty;
+}
+.notebook-page .prose code,
+.notebook-page .prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+}
+.notebook-page .prose blockquote {
+  font-style: italic;
+}
+
+.nb-foot {
+  margin-top: var(--sp-10);
+  margin-bottom: var(--sp-6);
+}
+.nb-folio {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--c-text-3);
+  font-variant-numeric: oldstyle-nums;
+  margin-bottom: var(--sp-5);
+}
+.nb-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  border-top: 1px solid var(--c-border);
+  padding-top: var(--sp-3);
+}
+.nb-turn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 48%;
+  padding: 6px 8px;
+  border-radius: var(--r-xs);
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  color: var(--c-text-2);
+  text-align: left;
+}
+.nb-turn > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nb-turn.next {
+  text-align: right;
+  margin-left: auto;
+}
+.nb-turn:hover {
+  color: var(--c-text);
+  background: var(--c-surface-hover);
+}
+.nb-turn-num {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  color: var(--c-text-3);
+  margin-right: 4px;
+}
+
+.icon-btn.on.accent {
+  color: var(--c-accent);
+}
+
+/* Escrita limpa: só a folha. A barra lateral some e a barra superior se apaga até o mouse chegar. */
+body.writing-clean .sidebar {
+  display: none;
+}
+body.writing-clean .topbar {
+  opacity: 0.12;
+  transition: opacity var(--t-base);
+}
+body.writing-clean .topbar:hover,
+body.writing-clean .topbar:focus-within {
+  opacity: 1;
+}
+.notebook-page.clean .nb-running-head {
+  border-bottom-color: transparent;
+}
+.notebook-page.clean .nb-rule {
+  visibility: hidden;
+}
+.notebook-page.clean .nb-pager {
+  opacity: 0.35;
+  transition: opacity var(--t-base);
+}
+.notebook-page.clean .nb-pager:hover {
+  opacity: 1;
+}
+
+/* ——— Histórico ——— */
+.nb-history {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--sp-4);
+  min-height: 340px;
+  max-height: 60vh;
+}
+.nb-history-list {
+  overflow-y: auto;
+  border-right: 1px solid var(--c-border);
+  padding-right: var(--sp-2);
+}
+.nb-version {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  padding: 8px;
+  border-radius: var(--r-xs);
+}
+.nb-version:hover {
+  background: var(--c-surface-hover);
+}
+.nb-version.on {
+  background: var(--c-surface-active);
+}
+.nb-version-when {
+  font-size: var(--fs-sm);
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+.nb-version-meta {
+  font-size: var(--fs-xs);
+  color: var(--c-text-3);
+}
+.nb-history-view {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  overflow: hidden;
+}
+.nb-history-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.nb-version-text,
+.nb-diff {
+  flex: 1;
+  overflow: auto;
+  margin: 0;
+  padding: var(--sp-3);
+  background: var(--c-bg-deep);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+}
+.nb-version-text {
+  white-space: pre-wrap;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--c-text);
+}
+.nb-diff {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.nb-diff-line {
+  display: flex;
+  gap: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0 4px;
+}
+.nb-diff-op {
+  flex-shrink: 0;
+  width: 1ch;
+  color: var(--c-text-3);
+}
+.nb-diff-line.same {
+  color: var(--c-text-3);
+}
+.nb-diff-line.del {
+  background: var(--c-danger-soft);
+  color: var(--c-text);
+}
+.nb-diff-line.add {
+  background: rgba(143, 168, 131, 0.12);
+  color: var(--c-text);
+}
+
+@media (max-width: 760px) {
+  .nb-history {
+    grid-template-columns: 1fr;
+    max-height: none;
+  }
+  .nb-history-list {
+    border-right: 0;
+    border-bottom: 1px solid var(--c-border);
+    max-height: 160px;
+  }
+}
+
+/* Florilégio */
+.florilegium {
+  max-width: 720px;
+}
+.flori {
+  margin: 0 0 var(--sp-6);
+  padding-left: 1em;
+  border-left: 2px solid var(--c-accent-line);
+}
+.flori blockquote {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.flori figcaption {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-sm);
+  color: var(--c-text-2);
+}
+
+/* Sumário da página (pelos títulos) */
+.nb-outline {
+  position: fixed;
+  top: calc(var(--topbar-h) + 72px);
+  right: 20px;
+  width: 190px;
+  max-height: 60vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 3;
+}
+.nb-outline-head {
+  font-family: var(--font-serif);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  color: var(--c-text-3);
+  margin-bottom: 4px;
+}
+.nb-outline button {
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 3px 0;
+  color: var(--c-text-2);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.nb-outline button:hover {
+  color: var(--c-text);
+}
+.nb-outline .lvl-2 {
+  padding-left: 10px;
+}
+.nb-outline .lvl-3 {
+  padding-left: 20px;
+  font-size: 13px;
+}
+@media (max-width: 1320px) {
+  .nb-outline {
+    display: none;
+  }
+}
+
+/* ——— Caderno para impressão / PDF ——— */
+.book-print {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--sp-6) var(--sp-4) var(--sp-16);
+  font-family: var(--font-serif);
+}
+.book-print-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  background: var(--c-bg);
+  padding: 8px 0;
+  z-index: 2;
+  font-family: var(--font-sans);
+}
+.book-title-page {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.book-title-page h1 {
+  font-size: 44px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+.book-desc {
+  font-style: italic;
+  color: var(--c-text-2);
+}
+.book-date {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  color: var(--c-text-3);
+}
+.book-toc h2,
+.book-page h2 {
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+.book-toc ol {
+  list-style: none;
+  padding: 0;
+}
+.book-toc li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 0;
+}
+.book-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--c-border-strong);
+}
+.book-page {
+  margin-top: var(--sp-12);
+}
+.book-page .prose {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.65;
+  hyphens: auto;
+  text-align: justify;
+}
+.book-folio {
+  text-align: center;
+  color: var(--c-text-3);
+  font-variant-numeric: oldstyle-nums;
+  margin-top: var(--sp-6);
+}
+@media print {
+  @page {
+    size: A5;
+    margin: 18mm 16mm 20mm;
+  }
+  body.printing-book .sidebar,
+  body.printing-book .topbar,
+  body.printing-book .no-print,
+  body.printing-book .toasts {
+    display: none !important;
+  }
+  body.printing-book,
+  body.printing-book .shell,
+  body.printing-book .main {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    background: #fff !important;
+  }
+  body.printing-book .book-print {
+    --c-text: #1b1612;
+    --c-text-2: #3d332a;
+    --c-text-3: #5b5045;
+    --c-border-strong: #8a7d6e;
+    --c-accent: #6b4f12;
+    color: #1b1612;
+    max-width: none;
+    padding: 0;
+  }
+  body.printing-book .main.route-enter > * {
+    animation: none;
+  }
+  .book-title-page {
+    min-height: 0;
+    height: 150mm;
+    break-after: page;
+  }
+  .book-toc {
+    break-after: page;
+  }
+  .book-page {
+    break-before: page;
+    margin-top: 0;
+  }
+  .book-page h2 {
+    break-after: avoid;
+  }
+  .book-page .prose :is(p, li) {
+    orphans: 3;
+    widows: 3;
+  }
+}
+
+/* Livro do Ano Litúrgico (usa o mesmo CSS de impressão dos cadernos) */
+.book-chapter {
+  color: var(--c-accent);
+  margin-right: 0.3em;
+}
+.book-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.book-table th {
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+  text-align: left;
+  border-bottom: 1px solid var(--c-border-strong);
+  padding: 4px 6px;
+}
+.book-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--c-border);
+}
+.book-note {
+  color: var(--c-text-3);
+  font-size: 0.9em;
+}
+.book-quote,
+.book-flori blockquote {
+  font-style: italic;
+  white-space: pre-wrap;
+}
+.book-flori {
+  margin: 0 0 1.4em;
+  break-inside: avoid;
+}
+.book-flori figcaption {
+  text-align: right;
+  font-variant-caps: all-small-caps;
+  color: var(--c-text-2);
+}
+.book-choose {
+  margin: 12px 0;
+  font-family: var(--font-sans);
+}
+.book-choose-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 3px 0;
+}

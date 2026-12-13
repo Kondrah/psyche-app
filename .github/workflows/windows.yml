@@ -1,0 +1,66 @@
+# Verificação e instalador no Windows.
+# Motivo: no PC de desenvolvimento, o Controle Inteligente de Aplicativos bloqueia os
+# executáveis de teste do Rust; aqui eles rodam numa máquina limpa da GitHub.
+name: Windows
+
+on:
+  push:
+    branches: [main, evolucao-produto]
+  # Toda mudança proposta passa pelos mesmos testes antes de entrar em main.
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Dependências
+        run: npm ci
+
+      - name: Verificação de tipos
+        run: npm run typecheck
+
+      - name: Testes (Vitest)
+        run: npm test
+
+      # Vulnerabilidades conhecidas nas dependências que vão para o app (as de desenvolvimento não
+      # entram no instalador). Falha só em gravidade alta ou crítica.
+      - name: Dependências (npm audit)
+        run: npm audit --omit=dev --audit-level=high
+
+      # O generate_context! do Tauri exige a pasta dist/ já gerada.
+      - name: Interface (vite build)
+        run: npx vite build
+
+      - name: Testes (Rust)
+        working-directory: src-tauri
+        run: cargo test --lib
+
+      - name: Instalador NSIS
+        run: npx tauri build --bundles nsis
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: psyche-instalador-nsis
+          path: src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+          retention-days: 14

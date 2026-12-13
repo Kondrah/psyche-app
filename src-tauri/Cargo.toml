@@ -1,0 +1,43 @@
+[package]
+name = "psyche"
+version = "0.1.0"
+description = "Psyché — segundo cérebro digital"
+edition = "2021"
+
+[lib]
+name = "psyche_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset", "tray-icon"] }
+tauri-plugin-sql = { version = "2", features = ["sqlite"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-autostart = "2.5"
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+# Backups criptografados opcionais: chave derivada da senha (Argon2id) e cifra autenticada
+# (XChaCha20-Poly1305). A senha nunca é guardada.
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+zeroize = "1"
+# Só para a cotação do Bitcoin, buscada a pedido (src/quote.rs). TLS do próprio Windows.
+ureq = { version = "3", default-features = false, features = ["native-tls"] }
+# Mesma versão usada pelo tauri-plugin-sql: o comando db_tx usa o pool dele.
+sqlx = { version = "0.8", default-features = false, features = ["sqlite", "runtime-tokio"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

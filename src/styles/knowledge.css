@@ -1,0 +1,386 @@
+/*
+ * Conhecimento: uma biblioteca. As estantes são prateleiras com volumes de lombada estreita e
+ * título na vertical; o tipo de registro aparece numa sigla discreta, e não só na cor.
+ */
+.kn-layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: var(--sp-6);
+  align-items: start;
+}
+.kn-main {
+  min-width: 0;
+}
+.kn-nav .pc-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kn-quickstart {
+  display: flex;
+  gap: 6px;
+  margin-top: var(--sp-4);
+}
+
+.shelf-group {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 20px;
+  margin: var(--sp-6) 0 var(--sp-2);
+  color: var(--c-text-2);
+}
+.shelf {
+  margin-bottom: var(--sp-5);
+}
+.shelf-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.shelf-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  min-height: 132px;
+  padding: 0 6px;
+  border-bottom: 2px solid var(--c-border-strong);
+  box-shadow: var(--shadow-lift);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.shelf-empty {
+  align-self: center;
+  color: var(--c-text-3);
+  font-size: var(--fs-xs);
+  font-style: italic;
+  font-family: var(--font-serif);
+  padding: 0 8px;
+}
+.spine {
+  flex-shrink: 0;
+  width: 34px;
+  height: 124px;
+  border-radius: 2px 2px 0 0;
+  border: 1px solid rgba(var(--c-veil), 0.07);
+  background: var(--c-surface-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 6px;
+  transition: transform var(--t-fast) var(--ease), background var(--t-fast);
+}
+.spine:hover {
+  transform: translateY(-4px);
+  background: var(--c-surface-3);
+}
+.spine-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1;
+  max-height: 92px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--c-text);
+}
+.spine-type {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  color: var(--c-text-3);
+}
+/* Alturas e tons por tipo: obras mais altas, notas e citações mais baixas. Tons quentes e neutros. */
+.spine.t-book {
+  height: 124px;
+  background: #2c2620;
+}
+.spine.t-article,
+.spine.t-reference {
+  height: 108px;
+  background: #24262a;
+}
+.spine.t-course,
+.spine.t-lecture {
+  height: 112px;
+  background: #22282a;
+}
+.spine.t-concept,
+.spine.t-theory {
+  height: 116px;
+  background: #2a2420;
+  border-top: 2px solid var(--c-accent-line);
+}
+.spine.t-author {
+  height: 120px;
+  background: #262626;
+}
+.spine.t-quote,
+.spine.t-note {
+  height: 96px;
+  width: 30px;
+  background: #232323;
+}
+.spine.t-question {
+  height: 100px;
+  background: #232323;
+  border-top: 2px dashed var(--c-border-strong);
+}
+
+/* Ficha do registro na página do item */
+.kn-fields {
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  margin: var(--sp-3) 0 var(--sp-2);
+}
+.kn-fields-head {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.kn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 18px;
+}
+.kn-field {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-sm);
+}
+.kn-field > span {
+  color: var(--c-text-3);
+}
+.kn-field.long {
+  grid-column: 1 / -1;
+  align-items: start;
+}
+.kn-field.long > span {
+  padding-top: 8px;
+}
+.kn-field .input.bare {
+  height: 30px;
+}
+.kn-collections {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--c-border);
+}
+
+.kn-type-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-text-3);
+  flex-shrink: 0;
+}
+.kn-type-dot[data-type="concept"],
+.kn-type-dot[data-type="theory"] {
+  background: var(--c-accent);
+}
+.cross-row {
+  gap: 10px;
+}
+
+/* Áreas */
+.area-group {
+  margin-bottom: var(--sp-6);
+}
+.area-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1px solid var(--c-border);
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+}
+.area-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  border-bottom: 1px solid var(--c-border);
+}
+.area-row .icon-btn {
+  opacity: 0;
+}
+.area-row:hover .icon-btn {
+  opacity: 1;
+}
+.area-group-head .icon-btn {
+  align-self: center;
+}
+.area-empty {
+  padding: 6px 0;
+}
+.suggest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+
+/* Grafo */
+.graph-wrap {
+  position: relative;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-bg-deep);
+  margin-bottom: 8px;
+}
+.graph {
+  width: 100%;
+  height: 560px;
+  display: block;
+  cursor: grab;
+}
+.graph:active {
+  cursor: grabbing;
+}
+.g-edge {
+  stroke: var(--c-border-strong);
+  stroke-width: 1;
+}
+.g-edge.lit {
+  stroke: var(--c-text-2);
+  stroke-width: 1.5;
+}
+.g-edge.dim,
+.g-node.dim {
+  opacity: 0.2;
+}
+.g-node {
+  cursor: pointer;
+}
+.g-label {
+  fill: var(--c-text-2);
+  font-size: 11px;
+  font-family: var(--font-sans);
+  pointer-events: none;
+}
+.graph-card {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 260px;
+  background: var(--c-surface-2);
+  box-shadow: var(--shadow-pop);
+  border-radius: var(--r-md);
+  padding: 12px;
+}
+.viz-legend.static {
+  position: static;
+}
+
+@media (max-width: 1000px) {
+  .kn-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Empilhado, o índice fixo cobriria as estantes ao rolar. */
+  .kn-layout .kn-nav {
+    position: static;
+  }
+  .kn-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Leituras */
+.reading section {
+  margin-bottom: var(--sp-8);
+}
+.reading-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--sp-4);
+}
+.reading-card {
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reading-card header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.reading-pages {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.reading-total {
+  display: inline-flex;
+  gap: 4px;
+}
+.reading-clock {
+  color: var(--c-accent);
+  margin-right: 4px;
+}
+.reading-queue {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.reading-queue li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.reading-queue .num {
+  width: 1.6em;
+  text-align: right;
+}
+
+/* ── Importar destaques ── */
+.hl-review {
+  margin-top: var(--sp-4);
+  max-height: 340px;
+  overflow-y: auto;
+  border-top: 1px solid var(--c-border);
+  padding-top: var(--sp-3);
+}
+.hl-work {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 17px;
+  margin: var(--sp-3) 0 var(--sp-2);
+}
+.hl-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--c-border);
+  cursor: pointer;
+  line-height: 1.5;
+}
+.hl-item input {
+  margin-top: 4px;
+}
+
+/* Estante sem registros: uma linha discreta, com o + para começar ali. */
+.shelf.is-empty {
+  margin-bottom: 0;
+  border-bottom: 1px dashed var(--c-border);
+}
+.shelf.is-empty .shelf-label {
+  padding-block: 2px;
+  opacity: 0.8;
+}

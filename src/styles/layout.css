@@ -1,0 +1,1143 @@
+/* ——— Estrutura principal ——— */
+.shell {
+  display: flex;
+  height: 100%;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--c-surface);
+  border-right: 1px solid var(--c-border);
+  display: flex;
+  flex-direction: column;
+  transition: width var(--t-base) var(--ease);
+  overflow: hidden;
+}
+/* Barra lateral com cor própria: os textos e realces dela vêm de lib/theme.ts. */
+:root[data-sidebar="custom"] .sidebar {
+  background: var(--sb-bg);
+  border-right-color: var(--sb-border);
+  --c-text: var(--sb-text);
+  --c-text-2: var(--sb-text-2);
+  --c-text-3: var(--sb-text-3);
+  --c-accent: var(--sb-accent);
+  --c-surface-hover: var(--sb-hover);
+  --c-surface-active: var(--sb-active);
+  --c-border: var(--sb-border);
+  color: var(--c-text);
+}
+.sidebar.collapsed {
+  width: var(--sidebar-w-collapsed);
+}
+
+.sidebar-head {
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-2) 0 var(--sp-4);
+  flex-shrink: 0;
+}
+.sidebar.collapsed .sidebar-head {
+  padding: 0;
+  justify-content: center;
+}
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-base);
+  min-width: 0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sidebar-brand .emoji {
+  font-size: 15px;
+}
+
+.sidebar-section {
+  padding: var(--sp-1) var(--sp-2);
+}
+.sidebar-label {
+  font-family: var(--font-serif);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  font-size: 14px;
+  color: var(--c-text-3);
+  padding: var(--sp-3) var(--sp-2) 2px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sidebar.collapsed .sidebar-label {
+  visibility: hidden;
+  height: var(--sp-3);
+  padding: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-md);
+  color: var(--c-text-2);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: var(--fs-base);
+  width: 100%;
+  text-align: left;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.nav-item:hover {
+  background: var(--c-surface-hover);
+  color: var(--c-text);
+}
+.nav-item.active {
+  background: var(--c-surface-active);
+  color: var(--c-text);
+  box-shadow: inset 2px 0 0 var(--c-accent);
+}
+.nav-item.active .nav-icon {
+  color: var(--c-accent);
+}
+.nav-item .nav-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  stroke-width: 1.6;
+}
+.nav-item .nav-hint {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+  color: var(--c-text-3);
+  font-family: var(--font-mono);
+}
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 0;
+}
+.sidebar.collapsed .nav-item span,
+.sidebar.collapsed .nav-item .nav-hint {
+  display: none;
+}
+
+.sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.sidebar-foot {
+  border-top: 1px solid var(--c-border);
+  padding: var(--sp-2);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-bg);
+}
+
+.topbar {
+  height: var(--topbar-h);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+  background: var(--c-bg);
+  border-bottom: 1px solid transparent;
+}
+.topbar.scrolled {
+  border-bottom-color: var(--c-border);
+}
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  font-size: var(--fs-base);
+}
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+  color: var(--c-text-2);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 280px;
+}
+a.crumb:hover {
+  background: var(--c-surface-hover);
+  color: var(--c-text);
+}
+.crumb.current {
+  color: var(--c-text);
+}
+.crumb-sep {
+  color: var(--c-text-3);
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.save-status {
+  font-size: var(--fs-sm);
+  color: var(--c-text-3);
+  padding: 0 var(--sp-2);
+  white-space: nowrap;
+  transition: color var(--t-base);
+}
+.save-status.error {
+  color: var(--c-danger);
+}
+
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: auto;
+}
+
+/* ——— Página editorial ——— */
+.page {
+  padding-bottom: var(--sp-16);
+}
+.page-body {
+  max-width: calc(var(--content-w) + 2 * var(--sp-12));
+  margin: 0 auto;
+  padding: 0 var(--sp-12);
+}
+.page-body.wide {
+  max-width: calc(var(--content-w-wide) + 2 * var(--sp-12));
+}
+
+.cover {
+  position: relative;
+  height: var(--cover-h);
+  background: var(--c-bg-deep);
+  overflow: hidden;
+}
+.cover.home {
+  height: var(--cover-h-home);
+}
+.cover.strip {
+  height: var(--cover-strip-h);
+}
+/* Um só tratamento para todas as gravuras (Doré, Piranesi, Rembrandt): tons de cinza e brancos
+   puxados para o marfim do papel (#D8CFBF), por multiplicação. Nenhuma fica sépia por acaso. */
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.06) brightness(0.92);
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cover-paper, #d8cfbf);
+  mix-blend-mode: multiply;
+  transition: background 2s var(--ease);
+  pointer-events: none;
+  z-index: 1;
+}
+.cover::after {
+  /* a capa se dissolve no fundo em vez de terminar numa borda dura */
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--cover-fade);
+  background: linear-gradient(to bottom, transparent, var(--c-bg));
+  pointer-events: none;
+  z-index: 1;
+}
+.cover.strip::after {
+  height: 100%;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--c-bg) 15%, transparent), var(--c-bg));
+}
+.page-title.small {
+  font-size: 28px;
+  margin-bottom: var(--sp-3);
+}
+.cover-tools {
+  position: absolute;
+  right: var(--sp-4);
+  bottom: var(--sp-3);
+  display: flex;
+  gap: 1px;
+  opacity: 0;
+  transition: opacity var(--t-base);
+  z-index: 2;
+  background: color-mix(in srgb, var(--c-bg) 86%, transparent);
+  border-radius: var(--r-md);
+  border: 1px solid var(--c-border);
+  overflow: hidden;
+}
+.cover:hover .cover-tools,
+.cover.repositioning .cover-tools {
+  opacity: 1;
+}
+.cover-tools button {
+  font-size: var(--fs-sm);
+  color: var(--c-text-2);
+  padding: 4px 10px;
+}
+.cover-tools button:hover {
+  background: var(--c-surface-hover);
+  color: var(--c-text);
+}
+.cover.repositioning {
+  cursor: ns-resize;
+}
+.cover.repositioning::before {
+  content: "Arraste para reposicionar";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-sm);
+  color: var(--c-text);
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.page-icon {
+  font-size: 66px;
+  line-height: 1;
+  margin-top: -40px;
+  position: relative;
+  z-index: 3;
+  width: fit-content;
+  border-radius: var(--r-md);
+  padding: 4px;
+  margin-left: -4px;
+}
+.page-icon.lucide-like {
+  background: var(--c-surface);
+  padding: 14px;
+  border: 1px solid var(--c-border);
+}
+button.page-icon:hover {
+  background: var(--c-surface-hover);
+}
+
+.page-head-tools {
+  display: flex;
+  gap: var(--sp-1);
+  min-height: 30px;
+  padding-top: var(--sp-6);
+  opacity: 0;
+  transition: opacity var(--t-base);
+}
+.page:hover .page-head-tools,
+.page-head-tools:focus-within {
+  opacity: 1;
+}
+.page-head-tools.after-icon {
+  padding-top: var(--sp-2);
+}
+
+/* Títulos em EB Garamond: a voz editorial do app (antes, uma grotesca pesada de painel SaaS). */
+.page-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-title);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: var(--lh-tight);
+  margin: var(--sp-2) 0 var(--sp-5);
+  border: 0;
+  background: none;
+  outline: none;
+  width: 100%;
+  resize: none;
+  overflow: hidden;
+  padding: 0;
+}
+.page-title::placeholder {
+  color: var(--c-text-3);
+}
+.page-title.mono {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums;
+}
+
+/* Metadados "Created / Tags" das referências */
+.meta {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  row-gap: 2px;
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-base);
+}
+.meta-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--c-text-2);
+  min-height: 34px;
+}
+.meta-label svg {
+  width: 17px;
+  height: 17px;
+  color: var(--c-text-2);
+  stroke-width: 1.7;
+}
+.meta-value {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 34px;
+  min-width: 0;
+}
+.meta-value.strong {
+  color: var(--c-text);
+  font-weight: var(--fw-medium);
+}
+.meta-empty {
+  color: var(--c-text-3);
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--c-border);
+  margin: var(--sp-4) 0 var(--sp-6);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  margin: var(--sp-10) 0 var(--sp-4);
+  letter-spacing: -0.005em;
+}
+.section-title.mono {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums;
+  font-size: 26px;
+  letter-spacing: 0;
+}
+.section-title .grow {
+  flex: 1;
+}
+/* Rótulos de seção em versaletes reais da EB Garamond (não maiúsculas pequenas e cinzas). */
+.section-sub {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--c-text-2);
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  margin: var(--sp-8) 0 var(--sp-3);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.section-sub .grow {
+  flex: 1;
+}
+.section-sub .btn,
+.section-sub .faint,
+.section-sub .mono {
+  font-family: var(--font-sans);
+  font-variant-caps: normal;
+  font-size: var(--fs-xs);
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  flex-wrap: wrap;
+}
+.toolbar .grow {
+  flex: 1;
+}
+
+/* Marca (lâmpada): sempre dourada, monocromática. */
+.logo-mark {
+  color: var(--c-accent);
+  flex-shrink: 0;
+}
+
+/* ——— A folha do dia ——— */
+.day-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  margin: var(--sp-6) 0 var(--sp-5);
+}
+.day-head-text {
+  flex: 1;
+  min-width: 0;
+}
+.day-greeting {
+  margin: 0;
+  color: var(--c-text-2);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+}
+.day-date {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: var(--fs-title);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 2px 0 8px;
+}
+.day-lit {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--c-text-2);
+}
+.day-lit-line {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+  font-size: 17px;
+}
+.day-celebration {
+  color: var(--c-text);
+  text-decoration: none;
+}
+.day-celebration:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent-line);
+}
+.day-focus {
+  margin: var(--sp-4) 0 var(--sp-2);
+}
+.day-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--sp-10);
+  align-items: start;
+}
+.day-col .section-sub {
+  margin-top: var(--sp-6);
+}
+.day-block {
+  margin-top: var(--sp-4);
+}
+.day-overdue {
+  margin-bottom: var(--sp-3);
+}
+.day-mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-family: var(--font-serif);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+  font-size: 15px;
+  color: var(--c-text-2);
+  margin-bottom: 4px;
+}
+.day-overdue .day-mini-head {
+  color: var(--c-danger);
+}
+.day-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-text);
+}
+.day-link svg {
+  color: var(--c-text-3);
+  flex-shrink: 0;
+}
+.day-link:hover {
+  background: var(--c-surface-hover);
+}
+.day-intentions {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--c-text);
+}
+.day-intentions li {
+  padding: 2px 0;
+}
+.day-examen {
+  margin-top: var(--sp-5);
+}
+.day-quote {
+  margin: var(--sp-12) auto var(--sp-8);
+  max-width: 640px;
+  text-align: center;
+}
+.day-quote blockquote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--c-text);
+}
+.day-quote blockquote::before {
+  /* asterismo: caractere tipográfico (o ❦ vira emoji colorido em algumas fontes do sistema) */
+  content: "⁂";
+  display: block;
+  color: var(--c-accent);
+  font-style: normal;
+  margin-bottom: var(--sp-2);
+}
+.day-quote figcaption {
+  margin-top: var(--sp-2);
+  font-family: var(--font-serif);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+}
+.day-quote figcaption a {
+  color: var(--c-text-2);
+  text-decoration: none;
+}
+.sidebar-label-link {
+  display: block;
+  text-decoration: none;
+}
+.sidebar-label-link:hover,
+.sidebar-label-link.active {
+  color: var(--c-text);
+}
+@media (max-width: 900px) {
+  .day-cols {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.day-col .agenda-row {
+  grid-template-columns: 22px 52px minmax(0, 1fr) auto;
+}
+.day-col .agenda-row .agenda-src {
+  font-size: 0; /* o nome da área sobra numa coluna já rotulada; o ▶ continua */
+}
+.day-col .agenda-row .agenda-src .agenda-play {
+  font-size: var(--fs-sm);
+}
+
+/* ——— Exame do dia ——— */
+.examen-summary {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0;
+  padding-left: 20px;
+}
+.examen-q {
+  margin-bottom: var(--sp-5);
+}
+.examen-q label {
+  display: block;
+  margin-bottom: 6px;
+}
+.examen-q .textarea {
+  min-height: 72px;
+}
+.examen-edit-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+/* ——— Configuração inicial ——— */
+.setup {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--sp-12) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.setup-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--sp-6);
+  font-family: var(--font-serif);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+  font-size: 16px;
+  color: var(--c-text-3);
+}
+.setup-steps li.on {
+  color: var(--c-accent);
+}
+.setup-steps li.done {
+  color: var(--c-text-2);
+}
+.setup-card {
+  width: 100%;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  padding: var(--sp-6);
+}
+.setup-card .serif-title {
+  margin-bottom: 4px;
+}
+.setup-areas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.setup-days {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+/* Ao rolar, a capa sai de cena e o título da página fica no cabeçalho fixo, em serifada. */
+.topbar.scrolled .crumb.current {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  transition: font-size var(--t-base) var(--ease);
+}
+
+/* ——— O ano litúrgico ——— */
+.seasons-table {
+  width: 100%;
+}
+.seasons-table tr.on {
+  background: var(--c-surface-active);
+}
+.season-name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 500;
+  text-align: left;
+  border-left: 3px solid var(--c-border-strong);
+  padding-left: 10px;
+}
+/* Cor litúrgica do tempo como filete (o nome está sempre escrito: nunca só a cor). */
+.season-name.s-advent,
+.season-name.s-lent {
+  border-left-color: #7b5ea7;
+}
+.season-name.s-christmas,
+.season-name.s-easter,
+.season-name.s-triduum {
+  border-left-color: #e8e1d0;
+}
+.season-name.s-ordinary1,
+.season-name.s-ordinary2 {
+  border-left-color: #6f9a6a;
+}
+a.day-lit-line {
+  color: inherit;
+  text-decoration: none;
+}
+a.day-lit-line:hover {
+  color: var(--c-text);
+}
+
+/* ——— Lectio ——— */
+.lectio .setup-steps {
+  justify-content: flex-start;
+  margin: var(--sp-4) 0 var(--sp-2);
+}
+.lectio .setup-steps .link {
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+.lectio-text {
+  min-height: 220px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.lectio-quote {
+  margin: 0 0 var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border-left: 2px solid var(--c-accent-line);
+  white-space: pre-wrap;
+  max-height: 260px;
+  overflow: auto;
+  color: var(--c-text-2);
+}
+.lectio-silence {
+  text-align: center;
+  font-size: 28px;
+  color: var(--c-text-3);
+  padding: var(--sp-10) 0;
+}
+.concordance {
+  columns: 2 280px;
+  column-gap: var(--sp-8);
+}
+.conc-book {
+  break-inside: avoid;
+  margin-bottom: var(--sp-4);
+}
+.conc-ch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  padding: 2px 0;
+}
+.conc-num {
+  font-family: var(--font-serif);
+  color: var(--c-text-3);
+  min-width: 2ch;
+  font-variant-numeric: oldstyle-nums;
+}
+.conc-link {
+  color: var(--c-text);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+}
+.conc-link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent-line);
+}
+.seasons-table tr.picked th {
+  border-left-width: 6px;
+}
+.seasons-table .link-plain {
+  font: inherit;
+  color: inherit;
+}
+.purposes {
+  margin-top: var(--sp-8);
+  max-width: 880px;
+}
+.purpose {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.purpose-kind {
+  font-family: var(--font-serif);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+  color: var(--c-text-2);
+  min-width: 110px;
+}
+.purpose-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.purpose-main .progress {
+  width: 100%;
+  max-width: 360px;
+}
+.purpose-add {
+  margin-top: var(--sp-4);
+  flex-wrap: wrap;
+}
+.seasons-table th.season-name {
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  color: var(--c-text);
+  font-size: 17px;
+}
+.weekly-step {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.weekly-num {
+  font-family: var(--font-serif);
+  color: var(--c-accent);
+  min-width: 2em;
+}
+/* Horário consagrado */
+.rule-day {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-8);
+  margin-bottom: var(--sp-8);
+}
+.rule-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  margin-bottom: 4px;
+  border-left: 3px solid var(--c-border-strong);
+  background: var(--c-surface);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+.rule-block .num {
+  min-width: 92px;
+  color: var(--c-text-2);
+}
+.rule-block.k-prayer {
+  border-left-color: var(--c-accent);
+}
+.rule-block.k-study {
+  border-left-color: var(--c-ok);
+}
+.rule-block.k-work {
+  border-left-color: var(--c-prio-1);
+}
+.rule-block.k-rest {
+  border-left-color: var(--c-text-3);
+}
+@media (max-width: 1000px) {
+  .rule-day {
+    grid-template-columns: 1fr;
+  }
+}
+/* Linha da vida */
+.timeline-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 22px;
+}
+.timeline-filters .chip {
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  padding: 3px 10px;
+  font-size: var(--fs-sm);
+  color: var(--c-text-3);
+  background: none;
+}
+.timeline-filters .chip.on {
+  color: var(--c-text);
+  border-color: var(--c-border-strong);
+}
+.timeline-big {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+}
+.timeline-list {
+  list-style: none;
+  padding: 0 0 0 18px;
+  margin: 0;
+  border-left: 1px solid var(--c-border-strong);
+}
+.timeline-day {
+  position: relative;
+  margin-bottom: 18px;
+}
+.timeline-day::before {
+  content: "";
+  position: absolute;
+  left: -23px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c-bg);
+  border: 1px solid var(--c-accent);
+}
+.timeline-date {
+  font-family: var(--font-serif);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+  color: var(--c-text-2);
+  margin-bottom: 4px;
+}
+.timeline-day ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.timeline-ev {
+  padding: 2px 0 2px 10px;
+  border-left: 2px solid var(--c-border);
+  margin-bottom: 3px;
+}
+.timeline-ev.t-liturgy { border-left-color: var(--c-accent); }
+.timeline-ev.t-prayer { border-left-color: var(--c-accent-line); }
+.timeline-ev.t-reading { border-left-color: var(--c-ok); }
+.timeline-ev.t-study { border-left-color: var(--viz-in, var(--c-ok)); }
+.timeline-ev.t-money { border-left-color: var(--c-danger); }
+.timeline-ev.t-notes { border-left-color: var(--c-prio-1); }
+/* Mapa de constância */
+.constancy {
+  margin: var(--sp-8) 0;
+}
+.constancy-svg {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+}
+.constancy-label {
+  font-size: 8px;
+  fill: var(--c-text-3);
+  font-family: var(--font-serif);
+}
+.constancy-today {
+  stroke: var(--c-text);
+  stroke-opacity: 1;
+  stroke-width: 1.5;
+}
+
+@media (max-height: 820px) {
+  .meta-label,
+  .meta-value {
+    min-height: 28px;
+  }
+  .meta {
+    margin-bottom: var(--sp-2);
+  }
+  .divider {
+    margin: var(--sp-3) 0;
+  }
+}
+
+/* ——— Calendário ——— (a grade reaproveita .lit-cal, do calendário litúrgico) */
+.cal-cell {
+  min-width: 0;
+  min-height: 96px;
+  gap: 3px;
+}
+.cal-cell:focus-visible {
+  outline-offset: -2px;
+}
+.c-gold {
+  --cal: var(--c-accent);
+}
+.c-red,
+.src-deadline {
+  --cal: var(--c-danger);
+}
+.c-green {
+  --cal: var(--c-ok);
+}
+.c-blue {
+  --cal: #7d9cbf;
+}
+.c-violet {
+  --cal: #a88cbd;
+}
+.cal-dot.src-bill,
+.cal-ev.src-bill {
+  --cal: var(--c-amber-text);
+}
+.cal-dot.src-task,
+.cal-ev.src-task {
+  --cal: var(--c-text-3);
+}
+.cal-dot {
+  flex-shrink: 0;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cal);
+}
+.cal-ev {
+  display: block;
+  width: 100%;
+  padding: 0 0 0 6px;
+  border-left: 3px solid var(--cal);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--c-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-ev.done {
+  color: var(--c-text-3);
+  text-decoration: line-through;
+}
+.cal-ev.overdue {
+  color: var(--c-danger-text);
+}
+.cal-more {
+  font-size: 11px;
+  color: var(--c-text-3);
+}
+.cal-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 6px;
+  text-align: left;
+  border-radius: var(--r-sm);
+}
+.cal-row:hover {
+  background: var(--c-surface-hover);
+}
+.cal-row .cal-dot {
+  margin-top: 6px;
+}
+.cal-row-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cal-row-title {
+  overflow-wrap: anywhere;
+}
+.cal-row-detail {
+  font-size: var(--fs-xs);
+  color: var(--c-text-3);
+}
+.cal-row-notes {
+  font-size: var(--fs-sm);
+  color: var(--c-text-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 2px;
+}
+.cal-row.done .cal-row-title {
+  color: var(--c-text-3);
+  text-decoration: line-through;
+}
+.cal-row.overdue .cal-row-detail {
+  color: var(--c-danger-text);
+}
+.cal-colors {
+  display: flex;
+  gap: 4px;
+}
+.cal-color {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+}
+.cal-color .cal-dot {
+  width: 14px;
+  height: 14px;
+}
+.cal-color.on {
+  border-color: var(--c-border-strong);
+  background: var(--c-surface-active);
+}

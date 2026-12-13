@@ -1,0 +1,18 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+*.log
+# Pré-visualização no navegador: bancos e backups locais nunca entram no repositório
+# (arquivos com ":" ou "\" no nome quebram o checkout no Windows).
+preview/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.psyche-enc
+C:*
+# Pacotes e capturas de auditorias (grandes; ficam fora do repositório)
+/AUDITORIA_APLICATIVO/
+/AUDITORIA_APLICATIVO.zip
+/*.zip
