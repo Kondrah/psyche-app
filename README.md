@@ -245,3 +245,7 @@ Um número solto (“ler capítulo 3”) nunca vira dinheiro: só `R$` ou centav
 ## Créditos das capas
 
 Gravuras em domínio público obtidas no Wikimedia Commons: Gustave Doré (ilustrações da *Divina Comédia*, de *Paraíso Perdido* e da Bíblia) e Giovanni Battista Piranesi (*Veduta dell'Arco di Tito*, das *Vedute di Roma*); a capa de Estudos é de Rembrandt (*Fausto no seu gabinete*). Foram convertidas para tons de cinza, e a de Piranesi para sépia.
+
+## Licença
+
+O código do Psyché está sob a [licença MIT](LICENSE). Bibliotecas, fontes e imagens de terceiros têm as próprias licenças, listadas em [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
